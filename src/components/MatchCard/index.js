@@ -1,28 +1,27 @@
 // Write your code here
-import {Component} from 'react'
-
 import './index.css'
 
-class MatchCard extends Component {
-  render() {
-    const {recentMatchDetails} = this.props
-    const {competingTeamLogo, competingTeam, matchStatus} = recentMatchDetails
-    const {result} = recentMatchDetails
-    const classResult = matchStatus === 'Won' ? 'won' : 'lose'
-    return (
-      <li>
-        <div className="recentMatchContainer">
-          <img
-            src={competingTeamLogo}
-            alt={`competing team ${competingTeam}`}
-            className="img-recent"
-          />
-          <p>{competingTeam}</p>
-          <p>{result}</p>
-          <p className={classResult}>{matchStatus}</p>
-        </div>
-      </li>
-    )
-  }
+const MatchCard = props => {
+  const {matchDetails} = props
+  const {competingTeamLogo, competingTeam, matchStatus, result} = matchDetails
+  const getMatchStatusClassName = status =>
+    status === 'Won' ? 'match-won' : 'match-lost'
+  const matchStatusClassName = `match-status ${getMatchStatusClassName(
+    matchStatus,
+  )}`
+
+  return (
+    <li className="match-item">
+      <img
+        src={competingTeamLogo}
+        className="competing-team-logo"
+        alt={`competing team ${competingTeam}`}
+      />
+      <p className="competing-team-name">{competingTeam}</p>
+      <p className="result">{result}</p>
+      <p className={matchStatusClassName}>{matchStatus}</p>
+    </li>
+  )
 }
+
 export default MatchCard
